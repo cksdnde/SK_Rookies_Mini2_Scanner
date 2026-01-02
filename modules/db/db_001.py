@@ -1,4 +1,5 @@
 # 1.1 기본 계정 패스워드/정책 변경
+# root 같은 기본 계정이 원격 허용/위험 상태면 취약(실습에서는 “기본 계정 통제”를 이렇게 판정)
 
 # modules/db/db_001.py
 from .db_common import query_all, safe_db_target

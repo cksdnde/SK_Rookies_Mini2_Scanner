@@ -1,3 +1,5 @@
+# 1.6 사용자 계정 개별화
+
 # modules/db/db_005.py
 from .db_common import query_all, safe_db_target
 

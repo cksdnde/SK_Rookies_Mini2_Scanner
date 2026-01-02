@@ -1,4 +1,4 @@
-#1.4 관리자 권한 최소화
+# 1.4 관리자 권한 최소화
 
 # modules/db/db_004.py
 from .db_common import query_all, safe_db_target

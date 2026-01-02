@@ -1,3 +1,5 @@
+# 1.1 기본 계정 패스워드/정책 변경
+
 # modules/db/db_001.py
 from .db_common import query_all, safe_db_target
 

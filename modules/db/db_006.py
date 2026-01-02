@@ -1,3 +1,6 @@
+# 2.1 원격 접속(IP/Host) 제한 
+# host='%' 계정 존재 여부(원격 전체 허용)
+
 # modules/db/db_006.py
 from .db_common import query_all, safe_db_target
 

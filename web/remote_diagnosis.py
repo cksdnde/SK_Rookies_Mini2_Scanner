@@ -7,15 +7,12 @@ from web import (
     web_09_nginx_config,
     web_11_nginx_config,
     web_12_nginx_config,
-    web_13_nginx_config,
     web_14_nginx_config,
-    web_15_nginx_config,
     web_16_nginx_config,
     web_17_nginx_config,
     web_18_nginx_config,
     web_19_nginx_config,
     web_20_nginx_config,
-    web_21_nginx_config,
     web_22_nginx_config,
     web_24_nginx_config,
 )
@@ -35,15 +32,12 @@ def main():
     web_09_nginx_config.main()
     web_11_nginx_config.main()
     web_12_nginx_config.main()
-    web_13_nginx_config.main()
     web_14_nginx_config.main()
-    web_15_nginx_config.main()
     web_16_nginx_config.main()
     web_17_nginx_config.main()
     web_18_nginx_config.main()
     web_19_nginx_config.main()
     web_20_nginx_config.main()
-    web_21_nginx_config.main()
     web_22_nginx_config.main()
     web_24_nginx_config.main()
 

@@ -1,4 +1,5 @@
 # 1.2 불필요 계정 제거/잠금
+# 익명계정, test 계정 등 존재 여부 점검
 
 # modules/db/db_002.py
 from .db_common import query_all, safe_db_target

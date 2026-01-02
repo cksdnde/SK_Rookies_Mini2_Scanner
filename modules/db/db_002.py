@@ -1,3 +1,5 @@
+# 1.2 불필요 계정 제거/잠금
+
 # modules/db/db_002.py
 from .db_common import query_all, safe_db_target
 

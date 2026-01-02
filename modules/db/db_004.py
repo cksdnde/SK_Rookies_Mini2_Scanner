@@ -1,4 +1,5 @@
 # 1.4 관리자 권한 최소화
+# 서비스/일반 계정에 과도한 권한(SUPER, ALL PRIVILEGES 등) 존재 여부
 
 # modules/db/db_004.py
 from .db_common import query_all, safe_db_target

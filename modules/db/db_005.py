@@ -1,4 +1,5 @@
 # 1.6 사용자 계정 개별화
+# 서비스 계정이 별도로 존재하는지(공유 root만 쓰는지) 확인
 
 # modules/db/db_005.py
 from .db_common import query_all, safe_db_target

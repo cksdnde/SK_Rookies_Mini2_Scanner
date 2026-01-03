@@ -100,24 +100,34 @@ def main():
 
     # 순차적 진단 수행
     for target in targets:
-        target_name = f"Server_{target.get('server_id_attr')}({target.get('ip', 'NoIP')})"
+        target_name = f"Server_{target.get('server_id_attr')}"
         logger.info(f"--- 진단 대상: {target_name} 시작 ---")
         
         for mod in modules:
             try:
-                # 각 모듈의 check 함수 실행
-                # 반환값: 중요도, 코드, 항목명, 결과메시지
-                severity, code, item_name, result_msg = mod.check(target)
+                # details는 이제 리스트(List) 형태입니다.
+                severity, code, item_name, details = mod.check(target)
                 
-                # 로그 기록 (Level을 중요도로 매핑하여 시각적 구분 가능)
-                log_msg = f"[{code}] {item_name} : {result_msg}"
+                # [판단 로직] 리스트가 비어있는지 확인
+                if not details:
+                    # 리스트가 비어있음 -> 취약점 없음 -> 양호
+                    # 양호할 때는 중요도가 높더라도 정보성(INFO) 로그로 기록하거나,
+                    # 필요하다면 양호 전용 태그를 달 수 있습니다.
+                    logger.info(f"[{severity}] [{code}] {item_name} : 양호")
                 
-                if severity == "H":
-                    logger.critical(f"[HIGH] {log_msg}")
-                elif severity == "M":
-                    logger.warning(f"[MID]  {log_msg}")
                 else:
-                    logger.info(f"[LOW]  {log_msg}")
+                    # 리스트에 내용이 있음 -> 취약
+                    # 발견된 모든 취약점(detail)을 순회하며 기록
+                    for issue in details:
+                        log_msg = f"[{severity}] [{code}] {item_name} : [취약] {issue}"
+                        
+                        # 중요도(H)인 항목에서 취약점이 발견되었으므로 Warning/Critical 레벨 사용
+                        if severity == "H":
+                            logger.warning(log_msg)
+                        elif severity == "M":
+                            logger.warning(log_msg)
+                        else:
+                            logger.info(log_msg)
                     
             except Exception as e:
                 logger.error(f"스크립트 실행 중 오류 발생 ({mod}): {e}")

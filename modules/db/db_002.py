@@ -4,7 +4,7 @@
 # modules/db/db_002.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-002"
     item_name = "1.2 데이터베이스의 불필요 계정을 제거하거나, 잠금설정 후 사용"
     severity = "H"

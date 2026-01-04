@@ -4,7 +4,7 @@
 # modules/db/db_009.py
 from .db_common import query_one, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-009"
     item_name = "4.3 보안에 취약하지 않은 버전의 데이터베이스를 사용"
     severity = "H"

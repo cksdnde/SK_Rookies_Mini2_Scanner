@@ -4,7 +4,7 @@
 # modules/db/db_008.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-008"
     item_name = "3.5 인가되지 않은 GRANT OPTION 사용 제한"
     severity = "H"

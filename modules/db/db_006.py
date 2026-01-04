@@ -4,7 +4,7 @@
 # modules/db/db_006.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-006"
     item_name = "2.1 원격에서 DB 서버로의 접속 제한"
     severity = "H"
@@ -16,7 +16,7 @@ def check(target_info):
     sql = """
         SELECT user, host
         FROM mysql.user
-        WHERE host = '%'
+        WHERE host = '%%'
         ORDER BY user
     """
     rows = query_all(target_info, sql)

@@ -4,7 +4,7 @@
 # modules/db/db_005.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-005"
     item_name = "1.6 DB 사용자 계정을 개별적으로 부여하여 사용"
     severity = "M"

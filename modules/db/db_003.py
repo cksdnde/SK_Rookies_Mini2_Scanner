@@ -4,7 +4,7 @@
 # modules/db/db_003.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-003"
     item_name = "1.3 패스워드의 사용기간 및 복잡도를 기관 정책에 맞도록 설정"
     severity = "M"
@@ -13,7 +13,7 @@ def check(target_info):
     if not safe_db_target(target_info):
         return severity, code, item_name, details
 
-    vars_sql = "SHOW VARIABLES LIKE 'validate_password%';"
+    vars_sql = "SHOW VARIABLES LIKE 'validate_password%%';"
     rows = query_all(target_info, vars_sql)
 
     if not rows:

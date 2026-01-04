@@ -4,7 +4,7 @@
 # modules/db/db_001.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-001"
     item_name = "1.1 기본 계정의 패스워드/정책 등을 변경하여 사용"
     severity = "H"

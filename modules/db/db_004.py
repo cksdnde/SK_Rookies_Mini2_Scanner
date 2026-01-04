@@ -4,7 +4,7 @@
 # modules/db/db_004.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-004"
     item_name = "1.4 데이터베이스 관리자 권한을 꼭 필요한 계정 및 그룹에 허용"
     severity = "H"

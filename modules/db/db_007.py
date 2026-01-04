@@ -4,7 +4,7 @@
 # modules/db/db_007.py
 from .db_common import query_all, safe_db_target
 
-def check(target_info):
+def check(client, target_info):
     code = "DB-007"
     item_name = "2.2 DBA 이외의 인가되지 않은 사용자가 시스템 테이블에 접근할 수 없도록 설정"
     severity = "H"

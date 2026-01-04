@@ -4,7 +4,7 @@
 # modules/os/os_008.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-008"
     item_name = "1.8 관리자 그룹에 최소한의 계정 포함"
     severity = "M"
@@ -13,10 +13,9 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    group_file = read_file(target_info, "/etc/group", use_sudo=True)
+    group_file = read_file(client, target_info, "/etc/group", use_sudo=True)
     
     if not group_file:
-        details.append("/etc/group 파일 조회 실패")
         return severity, code, item_name, details
     
     admin_groups = ['root', 'wheel', 'adm', 'sudo']

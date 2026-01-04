@@ -4,7 +4,7 @@
 # modules/os/os_009.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-009"
     item_name = "1.9 계정이 존재하지 않는 GID 금지"
     severity = "L"
@@ -13,11 +13,10 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    group_file = read_file(target_info, "/etc/group", use_sudo=True)
-    passwd_file = read_file(target_info, "/etc/passwd", use_sudo=True)
+    group_file = read_file(client, target_info, "/etc/group", use_sudo=True)
+    passwd_file = read_file(client, target_info, "/etc/passwd", use_sudo=True)
     
     if not group_file or not passwd_file:
-        details.append("파일 조회 실패")
         return severity, code, item_name, details
     
     valid_gids = set()

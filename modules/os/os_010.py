@@ -4,7 +4,7 @@
 # modules/os/os_010.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-010"
     item_name = "1.10 동일한 UID 금지"
     severity = "M"
@@ -13,10 +13,9 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    passwd = read_file(target_info, "/etc/passwd", use_sudo=True)
+    passwd = read_file(client, target_info, "/etc/passwd", use_sudo=True)
     
     if not passwd:
-        details.append("/etc/passwd 파일 조회 실패")
         return severity, code, item_name, details
     
     uid_map = {}

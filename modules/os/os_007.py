@@ -4,7 +4,7 @@
 # modules/os/os_007.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-007"
     item_name = "1.7 불필요한 계정 제거"
     severity = "L"
@@ -13,10 +13,9 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    passwd = read_file(target_info, "/etc/passwd", use_sudo=True)
+    passwd = read_file(client, target_info, "/etc/passwd", use_sudo=True)
     
     if not passwd:
-        details.append("/etc/passwd 파일 조회 실패")
         return severity, code, item_name, details
     
     unnecessary = ['lp', 'uucp', 'nuucp']

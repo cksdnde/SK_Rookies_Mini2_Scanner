@@ -4,7 +4,7 @@
 # modules/os/os_002.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-002"
     item_name = "1.2 비밀번호 관리정책 설정"
     severity = "H"
@@ -13,7 +13,7 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    login_defs = read_file(target_info, "/etc/login.defs", use_sudo=True)
+    login_defs = read_file(client, target_info, "/etc/login.defs", use_sudo=True)
     
     if login_defs:
         for line in login_defs.split('\n'):
@@ -32,9 +32,9 @@ def check(target_info):
                     details.append(f"비밀번호 최소 길이 부족 (PASS_MIN_LEN={val}, 권장 8자)")
     
     # PAM 복잡성 정책 확인
-    pam_pwd = read_file(target_info, "/etc/pam.d/common-password", use_sudo=True)
+    pam_pwd = read_file(client, target_info, "/etc/pam.d/common-password", use_sudo=True)
     if not pam_pwd:
-        pam_pwd = read_file(target_info, "/etc/pam.d/system-auth", use_sudo=True)
+        pam_pwd = read_file(client, target_info, "/etc/pam.d/system-auth", use_sudo=True)
     
     if pam_pwd:
         if 'pam_pwquality' not in pam_pwd and 'pam_cracklib' not in pam_pwd:

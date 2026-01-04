@@ -4,7 +4,7 @@
 # modules/os/os_012.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-012"
     item_name = "1.12 세션 종료 시간 설정"
     severity = "L"
@@ -13,10 +13,10 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    profile = read_file(target_info, "/etc/profile", use_sudo=True)
-    bashrc = read_file(target_info, "/etc/bashrc", use_sudo=True)
+    profile = read_file(client, target_info, "/etc/profile", use_sudo=True)
+    bashrc = read_file(client, target_info, "/etc/bashrc", use_sudo=True)
     if not bashrc:
-        bashrc = read_file(target_info, "/etc/bash.bashrc", use_sudo=True)
+        bashrc = read_file(client, target_info, "/etc/bash.bashrc", use_sudo=True)
     
     has_tmout = False
     

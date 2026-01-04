@@ -4,7 +4,7 @@
 # modules/os/os_013.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-013"
     item_name = "1.13 안전한 비밀번호 암호화 알고리즘 사용"
     severity = "M"
@@ -13,10 +13,9 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    shadow = read_file(target_info, "/etc/shadow", use_sudo=True)
+    shadow = read_file(client, target_info, "/etc/shadow", use_sudo=True)
     
     if not shadow:
-        details.append("/etc/shadow 파일 조회 실패")
         return severity, code, item_name, details
     
     for line in shadow.split('\n'):

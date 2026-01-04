@@ -4,7 +4,7 @@
 # modules/os/os_001.py
 from .os_common import read_file, safe_os_target
 
-def check(target_info):
+def check(client, target_info):
     code = "OS-001"
     item_name = "1.1 root 계정 원격 접속 제한"
     severity = "H"
@@ -13,10 +13,9 @@ def check(target_info):
     if not safe_os_target(target_info):
         return severity, code, item_name, details
 
-    ssh_config = read_file(target_info, "/etc/ssh/sshd_config", use_sudo=True)
+    ssh_config = read_file(client, target_info, "/etc/ssh/sshd_config", use_sudo=True)
     
     if not ssh_config:
-        details.append("SSH 설정 파일 조회 실패")
         return severity, code, item_name, details
     
     permit_found = False

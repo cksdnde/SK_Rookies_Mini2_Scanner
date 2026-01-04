@@ -96,7 +96,8 @@ def load_modules(category, specific_code=None):
     for root, dirs, files in os.walk(base_path):
         for file in files:
             if file.endswith(".py") and not file.startswith("__"):
-                if file == "db_common.py": continue
+                if file in {"db_common.py", "os_common.py"}:
+                    continue
                 if specific_code and specific_code not in file:
                     continue
                 
